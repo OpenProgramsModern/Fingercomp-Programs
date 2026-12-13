@@ -463,7 +463,7 @@ local function mod(a, m)
 end
 
 local printscale = 10000000
-local printscalefmt = string.format("%%.%dd", math.log(printscale, 10))
+local printscalefmt = string.format("%%.%dd", math.floor(math.log(printscale, 10) + 0.5))
 local function makestr(bi, s)
 	if bi >= bigint(printscale) then
 		makestr(divint(bi, printscale), s)

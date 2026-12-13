@@ -15,6 +15,8 @@ do
 -- Fluid colors
 -- ["fluid id"] = color
 colors = {
+  ["minecraft:water"] = 0x20afff,
+  ["minecraft:lava"] = 0xff2020,
   ["water"] = 0x20afff,
   ["lava"] = 0xff2020,
   ["creosote"] = 0xcfaf20,
@@ -49,6 +51,8 @@ local function loadConfig()
 
   local default = {
     colors = {
+      ["minecraft:water"] = 0x20afff,
+      ["minecraft:lava"] = 0xff2020,
       ["water"] = 0x20afff,
       ["lava"] = 0xff2020,
       ["creosote"] = 0xcfaf20,

@@ -42,7 +42,7 @@ if _VERSION:find("5.3") and _OSVERSION then
     else
       disp = e.band(disp, 31)
       x = e.band(x, 0xffffffff)
-      return e.band(e.bor(e.lshift(x, disp), r.shift(x, (32 - disp))), 0xffffffff)
+      return e.band(e.bor(e.lshift(x, disp), e.rshift(x, (32 - disp))), 0xffffffff)
     end
   end
 end

@@ -29,7 +29,7 @@ if not fs.exists("/usr/lib/json.lua") or not loadfile("/usr/lib/json.lua") then
     fs.makeDirectory("/usr/lib")
   end
   local f = io.open("/usr/lib/json.lua", "w")
-  for chunk in inetapi.request("http://regex.info/code/JSON.lua") do
+  for chunk in inetapi.request("https://regex.info/code/JSON.lua") do
     f:write(chunk)
   end
   f:close()
@@ -80,7 +80,7 @@ local function requestUrl(url, data, headers, opts)
   if headers == true and auth then
     headers = {
       Authorization = "token " .. auth,
-      ["User-Agent"] = "Fingercomp's OpenComputers Gist Client https://github.com/OpenPrograms/Fingercomp-Programs/gist/"
+      ["User-Agent"] = "Fingercomp's OpenComputers Gist Client https://github.com/OpenProgramsModern/Fingercomp-Programs/tree/master/gist"
     }
   end
   local response = ""
@@ -189,7 +189,7 @@ local function help()
   print("\t\tDOWNLOAD/OTHER:")
   print(" --t=oauth_token or --token=oauth_token\n\tUse the provided token. Increases limits for API operations. If uploading, posts the gist into the user's account. Requires OpenComputers 1.6+")
   print(" -t\tPrompt for a token")
-  print(" -s\tShorten the URL via Git.io. Also can be used when uploading files.")
+  print(" -s\tShorten the URL via Git.io (no longer works: git.io has shut down).")
   print(" -R\tShow URL to the raw file contents")
   print(" -q\tQuiet mode")
   print(" -Q\tSuperquiet mode: do not show errors")
@@ -230,13 +230,18 @@ do
         t = options.t
       end
     end
-    if type(t) == "string" and t:len() == 40 and t:match("^" .. ("%x"):rep(40) .. "$") then
+    if type(t) == "string" and t:len() >= 40 and t:match("^[%w_]+$") then
       auth = options.t
     else
       smout("Incorrect token!", true)
       return
     end
   end
+end
+
+if options.p and not auth then
+  smout("Uploading needs --token: GitHub doesn't accept anonymous gists.", true)
+  return
 end
 
 if options.p then
@@ -295,19 +300,7 @@ if options.p then
   end
   local response = requestUrl(posturl, json:encode(post_tbl), true, {decode=true, timeout=150, default={}})
   if response.html_url then
-    if not options.s then
-      print((public and "Public " or "Secret ") .. "gist " .. (posturl == URLS.post and "create" or "update") .. "d! " .. response.html_url)
-    else
-      local code = type(options.s) == "string" and options.s
-      local short, reason = shorten(response.html_url, code)
-      if not short or short == "" then
-        reason = reason or "unknown"
-        smout("Could not shorten url: " .. reason, true)
-        print("Gist URL: " .. response.html_url)
-      else
-        print((public and "Public " or "Secret ") .. "gist " .. (posturl == URLS.post and "create" or "update") .. "d! https://git.io/" .. short)
-      end
-    end
+    print((public and "Public " or "Secret ") .. "gist " .. (posturl == URLS.post and "create" or "update") .. "d! " .. response.html_url)
   else
     smout("Unexpected error", true)
   end
@@ -315,17 +308,7 @@ if options.p then
 end
 
 if options.s then
-  local code
-  if type(options.s) == "string" then
-    code = options.s
-  end
-  local short, reason = shorten(args[1], code)
-  if not short or short == "" then
-    reason = reason or "unknown"
-    smout("Could not shorten URL: " .. reason, true)
-  else
-    print("Short URL: https://git.io/" .. short)
-  end
+  smout("git.io has shut down, so URLs can't be shortened anymore.", true)
   return
 end
 

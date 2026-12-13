@@ -277,7 +277,8 @@ end
 local function getHP()
   local data = g("getHealth")
   if data then
-    io.write("HP: " .. string.rep("♥", data[8]) .. string.rep("♡", data[9] - data[8]) .. " (" .. data[8] .. "/" .. data[9] .. ")\n")
+    local hp, maxHP = math.floor(data[8]), math.floor(data[9])
+    io.write("HP: " .. string.rep("♥", hp) .. string.rep("♡", maxHP - hp) .. " (" .. data[8] .. "/" .. data[9] .. ")\n")
   else
     io.write("Oops, no response\n")
     return codes.noresponse
@@ -370,7 +371,7 @@ local function copy()
   local data = g("saveConfiguration")
   if data then
     if data[8] == false then
-      io.stderr("There was a problem: " .. (data[9] or "unknown") .. " \n")
+      io.stderr:write("There was a problem: " .. (data[9] or "unknown") .. " \n")
       return codes.fail
     else
       io.write("Copied!\n")
